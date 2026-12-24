@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --color-mat: #0d4035;
+  --color-mat-deep: #08302a;
+  --color-mat-raised: #15503f;
+  --color-line: #3f7a69;
+  --color-chalk: #eef6f1;
+  --color-muted: #b3d0c5;
+  --color-tape: #ffd23f;
+  --color-tape-deep: #f2be14;
+  --color-ink: #10231d;
+  --color-alert: #ffb4a3;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-mat);
+  }
+
+  button:not(:disabled),
+  label:has(input),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-tape);
+    outline-offset: 3px;
+  }
+
+  input[type="range"] {
+    accent-color: var(--color-tape);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
